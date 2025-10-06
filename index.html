@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Cow Ghee - Purity from Haryana</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script>
+        // Custom Tailwind Configuration (Blue, Gold, and White for Purity)
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary-blue': '#0056B3',      /* Royal Blue - Trust, Authority */
+                        'dark-blue': '#003366',         /* Dark Navy - Headings, Footer */
+                        'ghee-gold': '#FFC300',         /* Ghee/Butter color - Product Accent */
+                        'light-blue-bg': '#E6F0FF',     /* Light Blue - Section backgrounds */
+                        'off-white': '#FFFFFF',         /* Main background */
+                        'talent-orange': '#FF8C00',     
+                    },
+                    fontFamily: {
+                        'sans': ['Inter', 'sans-serif'],
+                        'heading': ['Montserrat', 'sans-serif'] 
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        /* FONT STYLES */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FFFFFF; 
+            color: #333;
+        }
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        /* Hero Section Styling */
+        .hero-bg {
+            background-color: #F8F8FF; 
+        }
+        
+        /* Custom Logo/Branding Styling */
+        .header-branding {
+            height: 48px; 
+            display: flex;
+            align-items: center;
+        }
+
+        /* Footer Logo Styling */
+        .footer-talentronaut-logo {
+            height: 20px; 
+            width: auto;
+            object-fit: contain;
+            filter: brightness(1.5); /* Lighten for visibility on dark background */
+            margin-left: 8px;
+        }
+        
+        /* FLOATING TALENTRONAUT ICON */
+        .float-talentronaut {
+            position: fixed;
+            bottom: 1.5rem; 
+            right: 1.5rem; 
+            z-index: 50;
+            animation: float 4s ease-in-out infinite;
+            display: flex; 
+            align-items: center;
+            justify-content: center;
+        }
+        @keyframes float {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+            100% { transform: translateY(0); }
+        }
+
+        /* Product Image Hover Effect */
+        .product-image-container:hover img {
+            transform: scale(1.05);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        .product-image-container img {
+            transition: all 0.5s ease-in-out;
+        }
+
+        /* Modern Scroll Reveal Animation */
+        .hidden-item {
+            opacity: 0;
+            filter: blur(2px);
+            transform: translateY(20px);
+            transition: all 0.9s cubic-bezier(0.17, 0.55, 0.55, 1);
+        }
+        .show-item {
+            opacity: 1;
+            filter: blur(0);
+            transform: translateY(0);
+        }
+    </style>
+</head>
+
+<body class="bg-off-white text-gray-800 antialiased overflow-x-hidden">
+
+    <a href="https://www.talentronaut.in/" target="_blank"
+        class="float-talentronaut p-3 bg-talent-orange rounded-full shadow-2xl hover:scale-105 transition duration-300"
+        aria-label="Promoting Talentronaut - click to visit Talentronaut website">
+        
+        <img src="logo.jpg" alt="Talentronauts Logo" class="h-6 w-6 object-contain">
+    </a>
+
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md shadow-md border-b border-primary-blue/30">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            
+            <div class="flex items-center">
+                <a href="#hero" class="flex items-center group header-branding space-x-2">
+                    
+                    <span class="text-3xl font-heading font-extrabold text-dark-blue transition duration-300">Cow Ghee</span>
+                </a>
+            </div>
+
+            <div class="hidden md:flex space-x-8 text-lg font-semibold">
+                <a href="#product" class="text-dark-blue hover:text-ghee-gold transition duration-300">Product</a>
+                <a href="#quality" class="text-dark-blue hover:text-ghee-gold transition duration-300">Sourcing</a>
+                <a href="#benefits" class="text-dark-blue hover:text-ghee-gold transition duration-300">Benefits</a>
+                <a href="#contact" class="text-dark-blue hover:text-ghee-gold transition duration-300">Contact</a>
+                <a href="#shop" class="text-dark-blue bg-ghee-gold px-6 py-2 rounded-full hover:bg-primary-blue hover:text-white transition duration-300 shadow-md">Shop Now</a>
+            </div>
+
+            <button id="mobile-menu-btn" class="md:hidden text-primary-blue hover:text-dark-blue focus:outline-none">
+                <svg class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                </svg>
+            </button>
+        </nav>
+
+        <div id="mobile-menu" class="hidden md:hidden px-2 pt-2 pb-3 space-y-1 bg-light-blue-bg shadow-lg">
+            <a href="#product" class="block px-3 py-2 rounded-md text-base font-medium text-dark-blue hover:bg-off-white hover:text-primary-blue">Product</a>
+            <a href="#quality" class="block px-3 py-2 rounded-md text-base font-medium text-dark-blue hover:bg-off-white hover:text-primary-blue">Sourcing</a>
+            <a href="#benefits" class="block px-3 py-2 rounded-md text-base font-medium text-dark-blue hover:bg-off-white hover:text-primary-blue">Benefits</a>
+            <a href="#contact" class="block px-3 py-2 rounded-md text-base font-medium text-dark-blue hover:bg-off-white hover:text-primary-blue">Contact</a>
+            <a href="#shop" class="block px-3 py-2 rounded-md text-base font-medium text-dark-blue bg-ghee-gold hover:bg-primary-blue mt-2">Shop Now</a>
+        </div>
+    </header>
+
+    <main>
+        <section id="hero" class="relative hero-bg py-28 md:py-40 overflow-hidden border-b-8 border-ghee-gold">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between">
+                
+                <div class="md:w-1/2 text-left md:pr-12 mb-10 md:mb-0 hidden-item" data-delay="0.1">
+                    <span class="text-xl font-semibold text-ghee-gold uppercase tracking-widest mb-2 block">Authentic A2 Ghee</span>
+                    <h1 class="text-6xl font-heading font-extrabold text-dark-blue leading-tight mb-4">
+                        The Golden Elixir, From Haryana
+                    </h1>
+                    <p class="text-lg text-gray-700 mb-8">
+                        Sourced from indigenous cows in Haryana, our Ghee Pure uses the traditional Bilona method for unparalleled purity, taste, and therapeutic benefits.
+                    </p>
+                    <a href="#product"
+                        class="inline-block px-10 py-4 text-xl font-bold text-dark-blue bg-ghee-gold rounded-lg shadow-2xl hover:bg-primary-blue hover:text-white transition duration-300">
+                        View Product Details
+                    </a>
+                </div>
+
+                <div class="md:w-1/2 hidden-item product-image-container" data-delay="0.3">
+                    <img src="cowghee.jpg" alt="Jar of Golden Cow Ghee" class="rounded-xl shadow-2xl w-full h-auto border-4 border-ghee-gold">
+                </div>
+
+            </div>
+        </section>
+
+        <section id="product" class="py-24 md:py-36 bg-light-blue-bg">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-5xl font-heading font-bold text-center text-dark-blue mb-16 hidden-item" data-delay="0.1">
+                    Crafted by Tradition, Certified by Purity
+                </h2>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                    
+                    <div class="p-6 bg-white rounded-xl shadow-lg hover:shadow-xl transition duration-300 hidden-item" data-delay="0.2">
+                        <span class="text-4xl font-extrabold text-ghee-gold mb-3 block">01</span>
+                        <h3 class="text-2xl font-heading font-bold text-primary-blue mb-3">Vedic Bilona Process</h3>
+                        <p class="text-gray-700 text-base">Milk is churned into curd, then butter, and slowly simmered. This Ayurvedic method preserves essential short-chain fatty acids (CLA).</p>
+                    </div>
+
+                    <div class="p-6 bg-white rounded-xl shadow-lg hover:shadow-xl transition duration-300 hidden-item" data-delay="0.4">
+                        <span class="text-4xl font-extrabold text-ghee-gold mb-3 block">02</span>
+                        <h3 class="text-2xl font-heading font-bold text-primary-blue mb-3">A2 Milk Sourcing</h3>
+                        <p class="text-gray-700 text-base">We use milk exclusively from indigenous cows (Desi Cows), ensuring A2 protein content which is easier to digest and more nutritious.</p>
+                    </div>
+
+                    <div class="p-6 bg-white rounded-xl shadow-lg hover:shadow-xl transition duration-300 hidden-item" data-delay="0.6">
+                        <span class="text-4xl font-extrabold text-ghee-gold mb-3 block">03</span>
+                        <h3 class="text-2xl font-heading font-bold text-primary-blue mb-3">Purity from Gurgaon</h3>
+                        <p class="text-gray-700 text-base">Sourced and processed in Gurgaon, Haryana, guaranteeing freshness, ethical farming, and lab-tested quality.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="quality" class="py-24 md:py-36 bg-off-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                    
+                    <div class="hidden-item product-image-container" data-delay="0.2">
+                        <img src="cows.jpg" alt="Healthy Cows on a farm" class="rounded-xl shadow-2xl w-full h-auto border-4 border-primary-blue/30">
+                    </div>
+                    
+                    <div class="hidden-item text-left" data-delay="0.4">
+                        <h2 class="text-5xl font-heading font-bold text-dark-blue mb-6">Our Sourcing: Love & Care in Haryana</h2>
+                        <p class="text-lg text-gray-700 leading-relaxed mb-4">
+                            We work with dedicated local farmers who practice free-grazing and treat the cattle with the utmost respect. This ethical process ensures the milk is rich, stress-free, and nutrient-dense, forming the foundation of our premium ghee.
+                        </p>
+                        <p class="text-lg text-gray-700 leading-relaxed">
+                            Our founder, Sumit, oversees the local processing in Gurgaon, upholding strict standards from farm to jar.
+                        </p>
+                        <a href="#benefits" class="text-primary-blue font-bold mt-4 inline-block hover:text-dark-blue transition">View Health Benefits &rarr;</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="benefits" class="py-24 md:py-36 bg-light-blue-bg">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-5xl font-heading font-bold text-center text-dark-blue mb-16 hidden-item" data-delay="0.1">
+                    The Ayurvedic Power of Ghee
+                </h2>
+
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-8 text-center">
+                    
+                    <div class="p-4 hidden-item" data-delay="0.2">
+                        <span class="text-5xl text-ghee-gold mb-3 block">🧠</span>
+                        <h3 class="text-xl font-heading font-bold text-dark-blue mb-2">Cognitive Boost</h3>
+                        <p class="text-gray-600 text-sm">Nourishes the nervous system; promotes memory, clarity, and overall brain function.</p>
+                    </div>
+
+                    <div class="p-4 hidden-item" data-delay="0.4">
+                        <span class="text-5xl text-ghee-gold mb-3 block">❤️</span>
+                        <h3 class="text-xl font-heading font-bold text-dark-blue mb-2">Cardio Support</h3>
+                        <p class="text-gray-600 text-sm">Rich in beneficial fats and Vitamin K2 for maintaining a healthy cardiovascular system.</p>
+                    </div>
+
+                    <div class="p-4 hidden-item" data-delay="0.6">
+                        <span class="text-5xl text-ghee-gold mb-3 block">🦠</span>
+                        <h3 class="text-xl font-heading font-bold text-dark-blue mb-2">Gut Health</h3>
+                        <p class="text-gray-600 text-sm">Abundant butyric acid helps maintain the gut lining and assists in smooth digestion.</p>
+                    </div>
+                    
+                    <div class="p-4 hidden-item" data-delay="0.8">
+                        <span class="text-5xl text-ghee-gold mb-3 block">🔥</span>
+                        <h3 class="text-xl font-heading font-bold text-dark-blue mb-2">Immunity</h3>
+                        <p class="text-gray-600 text-sm">Packed with fat-soluble vitamins (A, D, E, K) essential for a strong immune system.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="py-16 md:py-24 bg-dark-blue text-center text-white">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 hidden-item" data-delay="0.1">
+                <h2 class="text-4xl font-heading font-bold mb-6">Experience True Ghee Purity</h2>
+                <p class="text-xl font-medium mb-8">
+                    Ready to place your order or learn more about our A2 Bilona Ghee? Contact Sumit today.
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-6">
+                    <a href="#shop" id="shop-cta"
+                        class="inline-block px-8 py-3 text-lg font-bold bg-ghee-gold text-dark-blue rounded-full hover:bg-ghee-gold/80 transition duration-300 shadow-lg">
+                        Shop Now
+                    </a>
+                    <a href="https://wa.me/917678219205" target="_blank"
+                        class="inline-block px-8 py-3 text-lg font-bold text-off-white border-2 border-off-white rounded-full hover:bg-off-white hover:text-dark-blue transition duration-300">
+                        WhatsApp (7678219205)
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-dark-blue text-off-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 border-b border-primary-blue/50 pb-8 mb-8">
+                
+                <div class="space-y-3">
+                    <div class="flex items-center space-x-2">
+                        <span class="text-2xl font-heading font-bold">Ghee Pure</span>
+                    </div>
+                    <p class="text-sm text-light-blue-bg">Premium Cow Ghee, pure and authentic. Handcrafted in Gurgaon, Haryana.</p>
+                </div>
+
+                
+                <div>
+                    <h4 class="font-heading font-semibold text-ghee-gold mb-4 text-lg">Quick Links</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#product" class="text-off-white hover:text-ghee-gold transition">Product Details</a></li>
+                        <li><a href="#quality" class="text-off-white hover:text-ghee-gold transition">Sourcing Story</a></li>
+                        <li><a href="#benefits" class="text-off-white hover:text-ghee-gold transition">Health Benefits</a></li>
+                        <li><a href="#contact" class="text-off-white hover:text-ghee-gold transition">Contact/Order</a></li>
+                    </ul>
+                </div>
+
+                
+                <div>
+                    <h4 class="font-heading font-semibold text-ghee-gold mb-4 text-lg">Contact</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><span class="font-semibold">Email:</span> <a href="mailto:Sumitvashist946@gmail.com" class="text-off-white hover:text-ghee-gold transition">Sumitvashist946@gmail.com</a></li>
+                        <li><span class="font-semibold">WhatsApp:</span> <a href="https://wa.me/917678219205" target="_blank" class="text-off-white hover:text-ghee-gold transition">+91 7678219205</a></li>
+                        <li><span class="font-semibold">Location:</span> Gurgaon, Haryana, India</li>
+                    </ul>
+                </div>
+
+                
+                <div>
+                    <h4 class="font-heading font-semibold text-ghee-gold mb-4 text-lg">Key Features</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li>A2 Quality Milk</li>
+                        <li>Vedic Bilona Method</li>
+                        <li>Ethical & Free-Grazing</li>
+                        <li>Lab Certified Purity</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="text-center text-sm text-gray-400 mt-8 flex flex-col sm:flex-row items-center justify-center space-y-2 sm:space-y-0 sm:space-x-4">
+                <span>&copy; <span id="current-year"></span> Ghee Pure. All rights reserved.</span>
+                <span class="hidden sm:inline">|</span> 
+                <a href="https://www.talentronaut.in/" target="_blank" 
+                   class="text-primary-blue hover:text-light-blue-bg font-semibold transition duration-300 inline-flex items-center space-x-1">
+                    <span>Designed by Talentronaut Technologies</span>
+                    
+                    <img src="logo.jpg" alt="Talentronauts Logo" class="footer-talentronaut-logo">
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Set Current Year in Footer
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // Toggle Mobile Menu
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when a link is clicked
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // SCROLL REVEAL LOGIC
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    const delay = entry.target.getAttribute('data-delay') || '0s';
+                    entry.target.style.transitionDelay = delay;
+                    entry.target.classList.add('show-item');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.1, 
+            rootMargin: '0px 0px -50px 0px' 
+        });
+
+        document.querySelectorAll('.hidden-item').forEach((element) => {
+            observer.observe(element);
+        });
+
+        // Initialize Hero section immediately as it's typically always visible
+        document.querySelector('#hero .hidden-item').classList.add('show-item');
+    </script>
+</body>
+</html>
